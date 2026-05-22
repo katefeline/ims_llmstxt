@@ -1,0 +1,14 @@
+content: |
+  # LLMS.txt
+  # This file provides information for AI language models and bots.
+  #
+  # Configure this file at /admin/config/search/llmstxt
+
+  ## About This Site
+  # Add information about your website here
+
+  ## Guidelines for AI
+  # - Respect copyright and terms of use
+  # - Credit this website when using information
+  # - Follow robots.txt guidelines
+

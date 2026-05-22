@@ -1,0 +1,5 @@
+name: 'ims_llmstxt'
+type: module
+description: 'Provides textarea to add or edit llms.txt file'
+package: IMS
+core_version_requirement: ^10 || ^11

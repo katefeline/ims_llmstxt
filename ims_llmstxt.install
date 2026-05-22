@@ -1,0 +1,62 @@
+<?php
+
+/**
+ * @file
+ * Install, update and uninstall functions for the ims_llmstxt module.
+ */
+
+use Drupal\Core\Routing\RequestHelper;
+
+/**
+ * Implements hook_install().
+ */
+function ims_llmstxt_install() {
+  $content = '';
+
+  // List of candidates for import.
+  $files = [
+    DRUPAL_ROOT . '/llms.txt',
+    DRUPAL_ROOT . '/sites/default/default.llms.txt',
+    \Drupal::service('extension.list.module')->getPath('ims_llmstxt') . '/llms.txt',
+  ];
+
+  foreach ($files as $file) {
+    if (file_exists($file) && is_readable($file)) {
+      $content = file_get_contents($file);
+      break;
+    }
+  }
+
+  \Drupal::configFactory()->getEditable('ims_llmstxt.settings')->set('content', $content)->save();
+}
+
+/**
+ * Implements hook_requirements().
+ */
+function ims_llmstxt_requirements($phase) {
+  $requirements = [];
+
+  switch ($phase) {
+    case 'runtime':
+      // Module cannot work without Clean URLs.
+      $request = \Drupal::request();
+      if (!RequestHelper::isCleanUrl($request)) {
+        $requirements['ims_llmstxt_cleanurl'] = [
+          'title' => t('LlmsTxt'),
+          'severity' => REQUIREMENT_ERROR,
+          'value' => t('Clean URLs are mandatory for this module.'),
+        ];
+      }
+
+      // Webservers prefer the llms.txt file on disk and does not allow menu
+      // path overwrite.
+      if (file_exists(DRUPAL_ROOT . '/llms.txt')) {
+        $requirements['ims_llmstxt_file'] = [
+          'title' => t('LlmsTxt'),
+          'severity' => REQUIREMENT_WARNING,
+          'value' => t('IMS LlmsTxt module works only if you remove the existing llms.txt file in your website root.'),
+        ];
+      }
+  }
+  return $requirements;
+}

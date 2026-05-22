@@ -1,0 +1,15 @@
+ims_llmstxt.admin_settings_form:
+  path: '/admin/config/search/llmstxt'
+  defaults:
+    _form: '\Drupal\ims_llmstxt\Form\LlmsTxtAdminSettingsForm'
+    _title: 'LLMS.txt Settings'
+  requirements:
+    _permission: 'administer site configuration'
+
+ims_llmstxt.content:
+  path: '/llms.txt'
+  defaults:
+    _controller: '\Drupal\ims_llmstxt\Controller\LlmsTxtController::content'
+    _disable_route_normalizer: 'TRUE'
+  requirements:
+    _access: 'TRUE'

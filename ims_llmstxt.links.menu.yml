@@ -1,0 +1,5 @@
+ims_llmstxt.admin_settings_form:
+  title: 'LLMS.txt'
+  parent: system.admin_config_search
+  description: 'Manage your llms.txt file for AI bots.'
+  route_name: ims_llmstxt.admin_settings_form

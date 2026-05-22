@@ -1,0 +1,8 @@
+ims_llmstxt.settings:
+  type: config_object
+  label: 'LLMS.txt settings'
+  mapping:
+    content:
+      type: string
+      label: 'LLMS.txt file content'
+

@@ -1,0 +1,4 @@
+ims_llmstxt.admin_settings_form_tab:
+  route_name: ims_llmstxt.admin_settings_form
+  title: Settings
+  base_route: ims_llmstxt.admin_settings_form
